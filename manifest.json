@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube Segment Progress Tracker",
+  "description": "Tracks which parts of YouTube videos you've watched and overlays them on the progress bar.",
+  "version": "0.1.0",
+
+  "permissions": ["storage", "https://www.youtube.com/*"],
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "applications": {
+    "gecko": {
+      "id": "yt-segment-tracker@example.com",
+      "strict_min_version": "91.0"
+    }
+  }
+}
